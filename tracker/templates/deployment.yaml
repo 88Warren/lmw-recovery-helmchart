@@ -82,6 +82,12 @@ spec:
                   name: {{ .Release.Name }}-secrets
                   key: GOOGLE_CLIENT_SECRET
                   optional: true
+            - name: VAPID_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-secrets
+                  key: VAPID_PRIVATE_KEY
+                  optional: true
           readinessProbe:
             httpGet:
               path: {{ .Values.readinessProbe.endpoint }}

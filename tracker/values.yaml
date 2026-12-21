@@ -38,9 +38,15 @@ secrets:
   basicAuthPass: ""
   googleClientId: ""
   googleClientSecret: ""
+  # Private half of the push-notification (VAPID) key pair. Keep it in secrets.prod.yaml on the VPS.
+  vapidPrivateKey: ""
 
 # ── Non-secret config ─────────────────────────────────────────────────────────
 googleRedirectUri: "https://tracker.lmwrecovery.co.uk/api/calendar/callback"
+# Push notifications: the public key is meant to be public (browsers use it to subscribe).
+# It must be the pair of secrets.vapidPrivateKey. Reminders stay off while either is empty.
+vapidPublicKey: "BIHGToHNlVfH2FxkKR7wngKkX65aj9woFCeedszTqEnYwCZO2mXXRdMRkJpQF--rjk4spRRR1QQU1k3MK-rAcV8"
+vapidSubject: "mailto:info@lmwrecovery.co.uk"
 
 # ── Health probes ─────────────────────────────────────────────────────────────
 livenessProbe:

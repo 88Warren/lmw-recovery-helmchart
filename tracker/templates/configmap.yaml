@@ -11,3 +11,9 @@ data:
   PORT:                  "{{ .Values.app.port }}"
   DB_PATH:               "{{ .Values.database.path }}"
   GOOGLE_REDIRECT_URI:   "{{ .Values.googleRedirectUri }}"
+  {{- if .Values.vapidPublicKey }}
+  VAPID_PUBLIC_KEY:      {{ .Values.vapidPublicKey | quote }}
+  {{- end }}
+  {{- if .Values.vapidSubject }}
+  VAPID_SUBJECT:         {{ .Values.vapidSubject | quote }}
+  {{- end }}
