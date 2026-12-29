@@ -36,12 +36,24 @@ storage:
 secrets:
   basicAuthUser: ""
   basicAuthPass: ""
-  googleClientId: ""
+  # The client ID is a public identifier (it appears in the Google sign-in URL), so it can live here. The secret cannot.
+  googleClientId: "502287315916-4scr52f8vkbsf8h4uad1vjj83vohipob.apps.googleusercontent.com"
   googleClientSecret: ""
+  # Sign-in (Google). The owner's Google email opens the original data; ALLOWED_EMAILS may register their own blank account.
+  # Emails are personal data and this repo is public, so set them in secrets.prod.yaml on the VPS, not here.
+  ownerEmail: ""
+  allowedEmails: ""   # comma-separated; more can be added later at /profile
   # Private half of the push-notification (VAPID) key pair. Keep it in secrets.prod.yaml on the VPS.
   vapidPrivateKey: ""
 
 # ── Non-secret config ─────────────────────────────────────────────────────────
+# Sign in with Google or a passkey. When on, it replaces basic auth and the app refuses to start unless
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, OWNER_EMAIL and APP_ORIGIN are all set, so put the secrets on the VPS first.
+# The Google OAuth client (type: Web application) needs this redirect URI: <appOrigin>/api/auth/google/callback
+# and, for Google Calendar, googleRedirectUri below.
+auth:
+  enabled: true
+  appOrigin: "https://tracker.lmwrecovery.co.uk"
 googleRedirectUri: "https://tracker.lmwrecovery.co.uk/api/calendar/callback"
 # Push notifications: the public key is meant to be public (browsers use it to subscribe).
 # It must be the pair of secrets.vapidPrivateKey. Reminders stay off while either is empty.

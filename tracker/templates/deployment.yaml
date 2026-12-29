@@ -82,6 +82,18 @@ spec:
                   name: {{ .Release.Name }}-secrets
                   key: GOOGLE_CLIENT_SECRET
                   optional: true
+            - name: OWNER_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-secrets
+                  key: OWNER_EMAIL
+                  optional: true
+            - name: ALLOWED_EMAILS
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-secrets
+                  key: ALLOWED_EMAILS
+                  optional: true
             - name: VAPID_PRIVATE_KEY
               valueFrom:
                 secretKeyRef:
